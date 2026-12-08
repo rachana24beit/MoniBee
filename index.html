@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MoniBee | Make Every Penny Bloom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bee" viewBox="0 0 40 40">
+    <ellipse cx="13" cy="12" rx="7" ry="9" fill="#BDE8D0" transform="rotate(-25 13 12)"/>
+    <ellipse cx="27" cy="12" rx="7" ry="9" fill="#BDE8D0" transform="rotate(25 27 12)"/>
+    <ellipse cx="20" cy="26" rx="12" ry="10" fill="#FFD95A"/>
+    <path d="M15 17v18M21 16v20M27 18v16" stroke="#292B28" stroke-width="3.5" stroke-linecap="round" opacity=".85"/>
+    <circle cx="14" cy="24" r="1.6" fill="#292B28"/>
+  </symbol>
+</svg>
+
+<!-- ============ AUTHENTICATION ============ -->
+<div id="auth" class="auth" hidden>
+  <div class="art">
+    <div>
+      <svg width="120" height="120"><use href="#bee"/></svg>
+      <h2>MoniBee</h2>
+      <p>Make Every Penny Bloom.</p>
+    </div>
+  </div>
+
+  <div class="auth-side">
+    <!-- Login -->
+    <form class="auth-view" id="v-login" data-mode="login" novalidate>
+      <div class="logo"><svg width="34" height="34"><use href="#bee"/></svg>MoniBee</div>
+      <h1>Welcome back</h1>
+      <p class="muted">Log in to see how your money is blooming.</p>
+      <label>Email</label>
+      <input class="inp" name="email" type="email" placeholder="alex@email.com" autocomplete="email">
+      <div class="err" data-err="email"></div>
+      <label>Password</label>
+      <input class="inp" name="password" type="password" placeholder="At least 6 characters" autocomplete="current-password">
+      <div class="err" data-err="password"></div>
+      <button class="btn block" type="submit">Log in</button>
+      <p class="center"><a href="#forgot">Forgot password?</a></p>
+      <p class="center">New here? <a href="#signup">Create an account</a></p>
+    </form>
+
+    <!-- Signup -->
+    <form class="auth-view" id="v-signup" data-mode="signup" novalidate hidden>
+      <div class="logo"><svg width="34" height="34"><use href="#bee"/></svg>MoniBee</div>
+      <h1>Create your account</h1>
+      <p class="muted">Start tracking in under a minute.</p>
+      <label>Full name</label>
+      <input class="inp" name="name" placeholder="Alex Morgan" autocomplete="name">
+      <div class="err" data-err="name"></div>
+      <label>Email</label>
+      <input class="inp" name="email" type="email" placeholder="alex@email.com" autocomplete="email">
+      <div class="err" data-err="email"></div>
+      <label>Password</label>
+      <input class="inp" name="password" type="password" placeholder="At least 6 characters" autocomplete="new-password">
+      <div class="err" data-err="password"></div>
+      <button class="btn block" type="submit">Sign up</button>
+      <p class="center">Already have an account? <a href="#login">Log in</a></p>
+    </form>
+
+    <!-- Forgot password -->
+    <form class="auth-view" id="v-forgot" data-mode="forgot" novalidate hidden>
+      <div class="logo"><svg width="34" height="34"><use href="#bee"/></svg>MoniBee</div>
+      <h1>Forgot password?</h1>
+      <p class="muted">We will email you a reset link.</p>
+      <label>Email</label>
+      <input class="inp" name="email" type="email" placeholder="alex@email.com" autocomplete="email">
+      <div class="err" data-err="email"></div>
+      <button class="btn block" type="submit">Send reset link</button>
+      <p class="center"><a href="#login">Back to log in</a></p>
+    </form>
+  </div>
+</div>
+
+<!-- ============ APP SHELL ============ -->
+<div id="app" class="app" hidden>
+  <div class="scrim" id="scrim"></div>
+
+  <aside class="side" id="side">
+    <div class="logo"><svg width="34" height="34"><use href="#bee"/></svg>MoniBee</div>
+    <nav class="nav" id="nav">
+      <a href="#dashboard" data-page="dashboard">🏠 Dashboard</a>
+      <a href="#transactions" data-page="transactions">💳 Transactions</a>
+      <a href="#budgets" data-page="budgets">🎯 Budgets</a>
+      <a href="#analytics" data-page="analytics">📊 Analytics</a>
+      <a href="#categories" data-page="categories">🗂️ Categories</a>
+      <a href="#settings" data-page="settings">⚙️ Settings</a>
+      <a href="#admin" data-page="admin" id="adminNav" hidden>🛡️ Admin Panel</a>
+    </nav>
+    <div class="me">
+      <div class="av" data-avatar>A</div>
+      <div class="me-text"><b data-user-name>Alex Morgan</b><small data-user-email>alex@email.com</small></div>
+      <button class="ib" id="logout" title="Log out" aria-label="Log out">↪</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <button class="burger" id="burger" aria-label="Open menu">☰</button>
+      <div>
+        <h1 id="pageTitle">Dashboard</h1>
+        <p id="pageSub"></p>
+      </div>
+      <div class="sp"></div>
+      <select class="sel" id="monthSel" aria-label="Month"></select>
+      <button class="ib big" id="bell" title="Notifications" aria-label="Notifications">🔔</button>
+      <div class="av" data-avatar>A</div>
+    </header>
+
+    <!-- Dashboard -->
+    <section class="page" id="p-dashboard">
+      <div class="admin-dashboard-badge" id="adminBadge" hidden>
+        <span class="admin-role-pill">Admin</span>
+        <span>Administrator access</span>
+      </div>
+      <div class="grid4" id="cards"></div>
+      <div class="g2">
+        <div class="card">
+          <div class="head">
+            <h3>Income vs Expenses</h3>
+            <div class="tabs" id="rangeTabs">
+              <button data-r="6" class="on">6 months</button>
+              <button data-r="12">12 months</button>
+            </div>
+          </div>
+          <div class="ch"><canvas id="cIE"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Spending Breakdown</h3>
+          <div class="ch" id="donutBox"><canvas id="cDonut"></canvas></div>
+          <div class="empty" id="donutEmpty" hidden><div>🐝</div><b>No spending yet</b></div>
+        </div>
+      </div>
+      <div class="g3">
+        <div class="card">
+          <div class="head"><h3>Recent Transactions</h3><a href="#transactions" class="link">View all</a></div>
+          <div id="recent"></div>
+        </div>
+        <div class="card">
+          <h3>Monthly Budget</h3>
+          <div id="dashBudget"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transactions -->
+    <section class="page" id="p-transactions">
+      <div class="tools">
+        <input class="inp" id="fq" placeholder="Search transactions">
+        <select class="sel" id="fc"><option value="">All categories</option></select>
+        <select class="sel" id="ft">
+          <option value="">Income and expense</option>
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+        <input class="inp narrow" id="fd" type="date" title="From date" aria-label="From date">
+        <button class="btn" id="addTx">+ Add Transaction</button>
+      </div>
+      <div class="card wrap" id="txBox"></div>
+    </section>
+
+    <!-- Budgets -->
+    <section class="page" id="p-budgets">
+      <div class="card overview" id="budgetOverview"></div>
+      <div class="g3" id="budgetGrid"></div>
+    </section>
+
+    <!-- Analytics -->
+    <section class="page" id="p-analytics">
+      <div class="tabs inline" id="periodTabs">
+        <button data-p="Monthly" class="on">Monthly</button>
+        <button data-p="Yearly">Yearly</button>
+      </div>
+      <div class="g3">
+        <div class="card"><h3>Spending Trend</h3><div class="ch"><canvas id="aTrend"></canvas></div></div>
+        <div class="card"><h3>Income vs Expense</h3><div class="ch"><canvas id="aIE"></canvas></div></div>
+        <div class="card"><h3>Category Spending</h3><div class="ch"><canvas id="aCat"></canvas></div></div>
+        <div class="card"><h3>Savings Trend</h3><div class="ch"><canvas id="aSave"></canvas></div></div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="page" id="p-categories">
+      <div class="grid4" id="catGrid"></div>
+    </section>
+
+    <!-- Settings -->
+    <section class="page" id="p-settings">
+      <form class="card settings" id="settingsForm" novalidate>
+        <h3>Profile and preferences</h3>
+        <label>Name</label>
+        <input class="inp" name="name">
+        <div class="err" data-err="name"></div>
+        <label>Email</label>
+        <input class="inp" name="email" type="email">
+        <div class="err" data-err="email"></div>
+        <label>Currency</label>
+        <select class="sel full" name="cur">
+          <option value="$">USD ($)</option>
+          <option value="€">EUR (€)</option>
+          <option value="£">GBP (£)</option>
+          <option value="₹">INR (₹)</option>
+        </select>
+        <label>Theme</label>
+        <select class="sel full" name="theme">
+          <option value="system">Match my device</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <div class="actions">
+          <button class="btn" type="submit">Save changes</button>
+          <button class="btn ghost" type="button" id="resetData">Reset sample data</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section class="page" id="p-admin">
+      <div class="head admin-page-head">
+        <div>
+          <h2>Admin Dashboard</h2>
+          <p class="muted">Platform overview and account management.</p>
+        </div>
+        <button class="btn" type="button" id="adminRefresh">↻ Refresh data</button>
+      </div>
+
+      <div class="grid4 admin-stats" id="adminStatsContent" hidden></div>
+      <div class="admin-loading" id="adminStatsLoading" role="status">Loading statistics…</div>
+      <div class="admin-error" id="adminStatsError" role="alert" hidden></div>
+
+      <section class="card admin-section">
+        <div class="head"><h3>User Management</h3></div>
+        <div class="admin-loading" id="adminUsersLoading" role="status">Loading users…</div>
+        <div class="admin-error" id="adminUsersError" role="alert" hidden></div>
+        <div class="wrap" id="adminUsersContent" hidden></div>
+      </section>
+
+      <section class="card admin-section">
+        <div class="head"><h3>All Transactions</h3></div>
+        <div class="admin-loading" id="adminTransactionsLoading" role="status">Loading transactions…</div>
+        <div class="admin-error" id="adminTransactionsError" role="alert" hidden></div>
+        <div class="wrap" id="adminTransactionsContent" hidden></div>
+      </section>
+    </section>
+  </main>
+</div>
+
+<!-- ============ ADD / EDIT TRANSACTION MODAL ============ -->
+<div class="ov" id="modal" hidden>
+  <form class="modal" id="txForm" novalidate>
+    <h2 id="modalTitle">Add Transaction</h2>
+    <input type="hidden" name="id">
+    <input type="hidden" name="type" value="expense">
+    <label>Title</label>
+    <input class="inp" name="title" placeholder="e.g. Coffee with Sam">
+    <div class="err" data-err="title"></div>
+    <label>Amount</label>
+    <input class="inp" name="amt" type="number" min="0" step="0.01" placeholder="0.00">
+    <div class="err" data-err="amt"></div>
+    <label>Type</label>
+    <div class="tabs" id="typeTabs">
+      <button type="button" data-t="expense" class="on">Expense</button>
+      <button type="button" data-t="income">Income</button>
+    </div>
+    <label>Category</label>
+    <select class="sel full" name="cat"></select>
+    <label>Date</label>
+    <input class="inp" name="date" type="date">
+    <div class="err" data-err="date"></div>
+    <label>Notes</label>
+    <textarea class="inp" name="note" rows="2" placeholder="Optional"></textarea>
+    <div class="actions">
+      <button class="btn ghost" type="button" id="cancelTx">Cancel</button>
+      <button class="btn grow" type="submit">Save</button>
+    </div>
+  </form>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
